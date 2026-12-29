@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-subtle: #eef1f5;
+  --color-ink: #0f172a;
+  --color-navy: #0d1b2a;
+  --color-navy-soft: #1b3049;
+  --color-steel: #526071;
+  --color-muted: #7c8b9e;
+  --color-line: #e2e6ec;
+  --color-line-strong: #cbd3de;
+
+  --color-go: #0f9d58;
+  --color-go-ink: #065f46;
+  --color-wait: #d97706;
+  --color-wait-ink: #92400e;
+  --color-stop: #dc2626;
+  --color-stop-ink: #991b1b;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Leaflet map refinements */
+.leaflet-container {
+  background: #e9edf2;
+  font-family: var(--font-sans);
+}
+
+.map-clean .leaflet-tile-pane {
+  filter: saturate(0.45) contrast(0.96) brightness(1.03);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 12px 28px -8px rgb(13 27 42 / 0.18);
+  padding: 2px;
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px;
+}
+
+.leaflet-popup-tip {
+  box-shadow: none;
+  border: 1px solid var(--color-line);
+}
+
+/* Signal lamp animation: reserved strictly for closed gates */
+@keyframes lamp-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgb(220 38 38 / 0.45);
+  }
+  60% {
+    box-shadow: 0 0 0 7px rgb(220 38 38 / 0);
+  }
+}
+
+.lamp-closed {
+  animation: lamp-pulse 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-closed {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
+}
